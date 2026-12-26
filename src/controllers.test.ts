@@ -1,6 +1,9 @@
 import anyTest, { TestFn } from "ava";
 import { PelisController } from "./controllers";
-import { getRandomId } from "./models.test";
+const getRandomId = () => {
+  const randomNumber = Math.floor(Math.random() * 100000);
+  return 129856 + randomNumber;
+};
 
 const TEST_ID = getRandomId();
 const SOME_TITLE = "una peli " + TEST_ID;
@@ -12,6 +15,9 @@ const test = anyTest as TestFn<{
   con: PelisController;
 }>;
 
+test.serial("Corre ava", (t) => {
+  t.is("si", "si");
+});
 // # IMPORTANTE #
 // apenas te clones este repo
 // todos los test a continuación van a fallar
@@ -42,6 +48,7 @@ test.serial("Testeo PelisController search title", async (t) => {
   t.is(pelis.length, 1);
   t.is(pelis[0].id, TEST_ID);
 });
+
 
 test.serial("Testeo PelisController search tag", async (t) => {
   const controller = new PelisController();
